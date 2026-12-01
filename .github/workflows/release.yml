@@ -27,6 +27,22 @@ jobs:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
 
+      # Tag v1.2.3 builds app version 1.2.3. The change is not committed; EAS uploads the files as
+      # they are here. The version code is counted separately by EAS.
+      - name: Use the release tag as the app version
+        env:
+          # Passed through the environment so a tag name is never run as a command.
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          VERSION="${TAG#v}"
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::The release tag must look like v1.2.3, got $TAG"
+            exit 1
+          fi
+          jq --arg version "$VERSION" '.expo.version = $version' app.json > "$RUNNER_TEMP/app.json"
+          cp "$RUNNER_TEMP/app.json" app.json
+          echo "App version: $VERSION"
+
       - run: bun install --frozen-lockfile
 
       - name: Typecheck
