@@ -1,5 +1,39 @@
 // Same keys and wording as the web app where a screen exists there.
 export const en = {
+  'share.title': 'Add to Inbox',
+  'share.working': 'Reading what you shared...',
+  'share.defaultName': 'Shared payment',
+  'share.errors.noTotal':
+    'No amount could be read, so nothing was added. Share a clearer picture, or record it by hand.',
+  'share.errors.unsupportedType': 'Share a picture or text. Other files, such as PDF, are not supported.',
+  'share.errors.unreadable': 'The shared content could not be opened.',
+
+  'ai.title': 'AI',
+  'ai.description':
+    'Used by the Advisor, smart receipt scan and the bots. The choice applies to every member.',
+  'ai.provider': 'Provider',
+  'ai.model': 'Model',
+  'ai.keyStatus': 'API key',
+  'ai.keySaved': 'Saved on the server',
+  'ai.keyMissing': 'Not set',
+  'ai.inUse': 'In use now',
+  'ai.key': 'API key',
+  'ai.keyKeep': 'Leave empty to keep the saved key.',
+  'ai.getKey': 'Open {name} API keys',
+  'ai.save': 'Save and use',
+  'ai.saved': 'Saved.',
+  'ai.errors.no_key': 'Paste an API key for this provider.',
+  'ai.errors.bad_key': 'That API key was not accepted.',
+  'ai.errors.platform_failed': 'The provider could not check the key. Try again.',
+  'ai.errors.invalid_input': 'The request was not valid.',
+  'ai.errors.not_deployed':
+    'The AI settings server is not deployed yet. Deploy the "ai" Edge Function in Supabase.',
+  'ai.errors.not_signed_in': 'Your session has ended. Please sign in again.',
+  'ai.errors.not_allowed': 'This account is not allowed to change AI settings.',
+  'ai.errors.not_configured': 'The server is not set up yet.',
+  'ai.errors.rate_limited': 'Too many requests. Try again later.',
+  'ai.errors.failed': 'The request failed. Try again.',
+
   'bots.title': 'Bots',
   'bots.description':
     'Send a receipt photo to a bot. It lands in the Inbox, and nothing is recorded until you approve it.',
@@ -568,6 +602,40 @@ export const en = {
 export type TranslationKey = keyof typeof en;
 
 export const id: Record<TranslationKey, string> = {
+  'share.title': 'Masukkan ke Inbox',
+  'share.working': 'Membaca yang kamu bagikan...',
+  'share.defaultName': 'Pembayaran dibagikan',
+  'share.errors.noTotal':
+    'Nominal tidak terbaca, jadi tidak dimasukkan. Bagikan gambar yang lebih jelas, atau catat manual.',
+  'share.errors.unsupportedType': 'Bagikan gambar atau teks. File lain seperti PDF belum didukung.',
+  'share.errors.unreadable': 'Yang dibagikan tidak bisa dibuka.',
+
+  'ai.title': 'AI',
+  'ai.description':
+    'Dipakai Advisor, scan struk mode Cerdas, dan bot. Pilihannya berlaku untuk semua anggota.',
+  'ai.provider': 'Provider',
+  'ai.model': 'Model',
+  'ai.keyStatus': 'API key',
+  'ai.keySaved': 'Tersimpan di server',
+  'ai.keyMissing': 'Belum diisi',
+  'ai.inUse': 'Sedang dipakai',
+  'ai.key': 'API key',
+  'ai.keyKeep': 'Kosongkan untuk memakai key yang tersimpan.',
+  'ai.getKey': 'Buka API key {name}',
+  'ai.save': 'Simpan dan pakai',
+  'ai.saved': 'Tersimpan.',
+  'ai.errors.no_key': 'Paste API key untuk provider ini.',
+  'ai.errors.bad_key': 'API key itu ditolak.',
+  'ai.errors.platform_failed': 'Provider gagal memeriksa key. Coba lagi.',
+  'ai.errors.invalid_input': 'Permintaannya tidak valid.',
+  'ai.errors.not_deployed':
+    'Server pengaturan AI belum di-deploy. Deploy Edge Function "ai" di Supabase.',
+  'ai.errors.not_signed_in': 'Sesi sudah berakhir. Silakan masuk lagi.',
+  'ai.errors.not_allowed': 'Akun ini tidak diizinkan mengubah pengaturan AI.',
+  'ai.errors.not_configured': 'Server belum disetel.',
+  'ai.errors.rate_limited': 'Terlalu banyak permintaan. Coba lagi nanti.',
+  'ai.errors.failed': 'Permintaan gagal. Coba lagi.',
+
   'bots.title': 'Bot',
   'bots.description':
     'Kirim foto struk ke bot. Hasilnya masuk Inbox, dan belum dicatat sebelum kamu approve.',

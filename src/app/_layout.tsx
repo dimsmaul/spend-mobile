@@ -32,7 +32,8 @@ export default function RootLayout() {
   // Detail pages are bottom sheets drawn by `SheetFrame`, over the page underneath.
   const sheet = {
     presentation: 'transparentModal' as const,
-    animation: 'slide_from_bottom' as const,
+    // `SheetFrame` slides the sheet in and out itself.
+    animation: 'none' as const,
     contentStyle: { backgroundColor: 'transparent' },
   };
 
@@ -84,6 +85,7 @@ export default function RootLayout() {
             <Stack.Screen name="rule/[id]" options={sheet} />
             <Stack.Screen name="reports" />
             <Stack.Screen name="scan" />
+            <Stack.Screen name="share" />
             <Stack.Screen name="inbox" />
             <Stack.Screen name="inbox-import" />
             <Stack.Screen name="inbox-item/[id]" options={sheet} />
@@ -95,6 +97,7 @@ export default function RootLayout() {
             <Stack.Screen name="member/[id]" options={sheet} />
             <Stack.Screen name="categories" />
             <Stack.Screen name="bots" />
+            <Stack.Screen name="ai-settings" />
             <Stack.Screen name="category/[id]" options={sheet} />
             <Stack.Screen name="soon/[menu]" />
           </Stack.Protected>

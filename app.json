@@ -14,7 +14,9 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "permissions": ["android.permission.CAMERA"],
+      "permissions": [
+        "android.permission.CAMERA"
+      ],
       "package": "com.spend.production"
     },
     "web": {
@@ -45,6 +47,18 @@
         {
           "android": {
             "extraProguardRules": "-keep class com.google.mlkit.** { *; }\n-keep class com.google.android.gms.internal.** { *; }\n-keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }\n-keep class com.google.firebase.components.** { *; }\n-keep class red.infinite.reactnativemlkit.** { *; }"
+          }
+        }
+      ],
+      [
+        "expo-sharing",
+        {
+          "ios": {
+            "enabled": false
+          },
+          "android": {
+            "enabled": true,
+            "singleShareMimeTypes": ["image/*", "text/plain"]
           }
         }
       ]

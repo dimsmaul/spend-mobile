@@ -20,6 +20,8 @@ const KNOWN = [
   'bad_token',
   'bad_secret',
   'platform_failed',
+  'bad_key',
+  'no_key',
 ];
 
 /**

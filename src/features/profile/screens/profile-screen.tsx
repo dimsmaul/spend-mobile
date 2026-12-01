@@ -5,6 +5,7 @@ import {
   ChevronRight,
   Languages,
   LogOut,
+  Sparkles,
   Tags,
   Users,
   type LucideIcon,
@@ -62,6 +63,8 @@ export function ProfileScreen() {
         <Row icon={Tags} label={t('categories.title')} onPress={() => router.push('/categories')} />
         <View className="bg-border mx-5 h-px" />
         <Row icon={Bot} label={t('bots.title')} onPress={() => router.push('/bots')} />
+        <View className="bg-border mx-5 h-px" />
+        <Row icon={Sparkles} label={t('ai.title')} onPress={() => router.push('/ai-settings')} />
         <View className="bg-border mx-5 h-px" />
         <Row
           icon={Languages}

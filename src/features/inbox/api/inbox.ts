@@ -67,6 +67,25 @@ export async function importRows({
   if (error) fail(error);
 }
 
+/** A receipt or payment proof shared into the app. Nothing is recorded until it is approved. */
+export async function addSharedDraft(
+  receipt: { storeName: string; date: string | null; total: number; category: string; items: unknown[] },
+  { today, fallbackName }: { today: string; fallbackName: string },
+): Promise<void> {
+  if (!(receipt.total > 0)) throw new Error('share.errors.noTotal');
+  const { error } = await supabase.from('transaction_inbox').insert({
+    source: 'RECEIPT',
+    description: receipt.storeName || fallbackName,
+    amount: receipt.total,
+    // The inbox needs a date. A guessed one is flagged, and shown before approval.
+    date: receipt.date ?? today,
+    category: receipt.category,
+    status: 'PENDING',
+    raw_data: { shared: true, date_guessed: !receipt.date, items: receipt.items },
+  });
+  if (error) fail(error);
+}
+
 /** Moves a pending draft to `status`; fails when it was already handled. */
 async function claim(id: string, status: 'APPROVED' | 'DISCARDED'): Promise<void> {
   const now = new Date().toISOString();

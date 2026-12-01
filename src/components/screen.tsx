@@ -1,7 +1,7 @@
 import { RefreshControl, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { SheetFrame } from '@/components/sheet-frame';
+import { SheetFrame, SheetScrollView } from '@/components/sheet-frame';
 
 /** Scrolling page below the status bar, with optional pull-to-refresh. */
 export function Screen({
@@ -17,9 +17,10 @@ export function Screen({
   sheet?: boolean;
 }) {
   const insets = useSafeAreaInsets();
+  const Scroller = sheet ? SheetScrollView : ScrollView;
 
   const page = (
-    <ScrollView
+    <Scroller
       className="bg-background flex-1"
       contentContainerClassName="w-full max-w-xl gap-5 self-center px-5 pb-8"
       contentContainerStyle={
@@ -31,7 +32,7 @@ export function Screen({
         onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} /> : undefined
       }>
       {children}
-    </ScrollView>
+    </Scroller>
   );
 
   return sheet ? <SheetFrame>{page}</SheetFrame> : page;
