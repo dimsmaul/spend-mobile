@@ -25,6 +25,9 @@ export async function fetchInbox(): Promise<InboxItem[]> {
     category: row.category,
     wallet_id: row.wallet_id ?? null,
     wallet_name: row.wallets?.name ?? null,
+    // Set on drafts that came from a chat bot.
+    photo: typeof row.raw_data?.photo === 'string' ? row.raw_data.photo : null,
+    date_guessed: row.raw_data?.date_guessed === true,
   }));
 }
 

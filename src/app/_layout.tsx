@@ -94,6 +94,7 @@ export default function RootLayout() {
             <Stack.Screen name="member-invite" />
             <Stack.Screen name="member/[id]" options={sheet} />
             <Stack.Screen name="categories" />
+            <Stack.Screen name="bots" />
             <Stack.Screen name="category/[id]" options={sheet} />
             <Stack.Screen name="soon/[menu]" />
           </Stack.Protected>

@@ -60,7 +60,6 @@ export function InboxScreen() {
   return (
     <Screen refreshing={refreshing} onRefresh={refresh}>
       <PageHeader title={t('inbox.title')} />
-      <Text className="text-muted-foreground text-sm">{t('inbox.description')}</Text>
       <Button onPress={() => router.push('/inbox-import')}>
         <Icon as={FileSpreadsheet} size={18} className="text-primary-foreground" />
         <Text>{t('inbox.importCsv')}</Text>
@@ -73,11 +72,8 @@ export function InboxScreen() {
           {inbox.isError && <ErrorText>{t('common.loadFailed')}</ErrorText>}
           <ErrorText>{error}</ErrorText>
           {items.length === 0 ? (
-            <View className="items-center gap-1 py-10">
+            <View className="items-center py-10">
               <Text className="font-semibold">{t('inbox.emptyTitle')}</Text>
-              <Text className="text-muted-foreground text-center text-sm">
-                {t('inbox.emptyDesc')}
-              </Text>
             </View>
           ) : (
             <>
@@ -91,9 +87,6 @@ export function InboxScreen() {
                   </Button>
                 )}
               </View>
-              {ready.length < items.length && (
-                <Text className="text-muted-foreground text-xs">{t('inbox.needsWallet')}</Text>
-              )}
               {items.map((item) => (
                 <InboxCard
                   key={item.id}

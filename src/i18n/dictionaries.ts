@@ -1,5 +1,58 @@
 // Same keys and wording as the web app where a screen exists there.
 export const en = {
+  'bots.title': 'Bots',
+  'bots.description':
+    'Send a receipt photo to a bot. It lands in the Inbox, and nothing is recorded until you approve it.',
+  'bots.connect': 'Connect',
+  'bots.disconnect': 'Disconnect',
+  'bots.disconnectConfirm': 'Disconnect {name}? Photos sent there will be ignored.',
+  'bots.connectedAs': 'Connected as {label}',
+  'bots.firstTime': 'Needs a one-time setup. Tap Connect.',
+  'bots.replace': 'Change bot settings',
+  'bots.setup.open': 'Open {name} setup',
+  'bots.setup.errFill': 'Fill in every field.',
+  'bots.setup.steps.telegram':
+    'Once, for everyone: in @BotFather send /newbot, copy the token and paste it here.',
+  'bots.setup.steps.discord':
+    'Once, for everyone: create an application. Copy the token from the Bot page and the client secret from the OAuth2 page.',
+  'bots.setup.steps.whatsapp':
+    'Once, for everyone: in your Meta app, copy the values from WhatsApp > API Setup and the app secret from App settings > Basic. Use a permanent token.',
+  'bots.setup.fields.token': 'Token',
+  'bots.setup.fields.bot_token': 'Bot token',
+  'bots.setup.fields.client_secret': 'Client secret',
+  'bots.setup.fields.phone_number_id': 'Phone number ID',
+  'bots.setup.fields.waba_id': 'WhatsApp Business Account ID',
+  'bots.setup.fields.app_secret': 'App secret',
+  'bots.setup.manual.discord':
+    'One step Discord only allows by hand: under OAuth2 > Redirects, add this address and save.',
+  'bots.setup.manual.whatsapp':
+    'Meta did not accept the automatic setup. Under WhatsApp > Configuration > Webhook, enter these and subscribe to "messages".',
+  'bots.setup.manualDone': 'I added it',
+  'bots.setup.values.redirect_url': 'Redirect address',
+  'bots.setup.values.callback_url': 'Callback URL',
+  'bots.setup.values.verify_token': 'Verify token',
+  'bots.errors.invalid_input': 'One of the values is not in the right form.',
+  'bots.errors.bad_token': 'That token was not accepted.',
+  'bots.errors.bad_secret': 'That secret was not accepted.',
+  'bots.errors.platform_failed':
+    'The chat service refused the setup. Check the values and try again.',
+  'bots.hint.telegram': 'Telegram opens. Tap Start.',
+  'bots.hint.discord': 'Discord opens. Tap Authorize, then use /struk.',
+  'bots.hint.whatsapp': 'WhatsApp opens with the message ready. Tap Send.',
+  'bots.privacy':
+    'Unlike scanning in the app, a photo sent to a bot goes through the chat service and an AI provider. It is stored privately and deleted after about 7 days.',
+  'bots.errors.not_deployed':
+    'The bot server is not deployed yet. Deploy the "bot" Edge Function in Supabase.',
+  'bots.errors.not_signed_in': 'Your session has ended. Please sign in again.',
+  'bots.errors.not_allowed': 'This account is not allowed to use bots.',
+  'bots.errors.not_configured': 'This bot is not set up on the server yet.',
+  'bots.errors.not_found': 'Not found.',
+  'bots.errors.rate_limited': 'Too many requests. Try again later.',
+  'bots.errors.photo_gone': 'The photo is no longer available. Photos are deleted after 7 days.',
+  'bots.errors.failed': 'The request failed. Try again.',
+  'inbox.dateGuessed':
+    'The receipt date could not be read, so this is the day it arrived. Check it before approving.',
+
   'categories.title': 'Categories',
   'categories.detailTitle': 'Category',
   'categories.name': 'Name',
@@ -106,18 +159,14 @@ export const en = {
   'scan.errors.failed': 'The AI could not read this receipt.',
 
   'inbox.title': 'Transaction Inbox',
-  'inbox.description':
-    'Drafts waiting for approval. Nothing changes a wallet until it is approved.',
   'inbox.importCsv': 'Import Bank CSV',
   'inbox.approve': 'Approve',
   'inbox.approveAll': 'Approve All ({count})',
   'inbox.approveAllConfirm': 'Record {count} drafts as expenses, {amount} in total?',
   'inbox.approveNote':
     'Approving records an expense on this wallet and counts it in budgets of its date.',
-  'inbox.needsWallet': 'Drafts without a usable wallet are skipped. Open them to pick one.',
   'inbox.pending': '{count} Pending',
   'inbox.emptyTitle': 'Your inbox is empty',
-  'inbox.emptyDesc': 'Imported bank statement rows appear here until you approve them.',
   'inbox.detailTitle': 'Check Draft',
   'inbox.discard': 'Discard',
   'inbox.discardConfirm': 'Discard this draft? No wallet changes.',
@@ -519,6 +568,59 @@ export const en = {
 export type TranslationKey = keyof typeof en;
 
 export const id: Record<TranslationKey, string> = {
+  'bots.title': 'Bot',
+  'bots.description':
+    'Kirim foto struk ke bot. Hasilnya masuk Inbox, dan belum dicatat sebelum kamu approve.',
+  'bots.connect': 'Hubungkan',
+  'bots.disconnect': 'Putuskan',
+  'bots.disconnectConfirm': 'Putuskan {name}? Foto yang dikirim ke sana akan diabaikan.',
+  'bots.connectedAs': 'Terhubung sebagai {label}',
+  'bots.firstTime': 'Perlu setup sekali. Tap Hubungkan.',
+  'bots.replace': 'Ganti pengaturan bot',
+  'bots.setup.open': 'Buka setup {name}',
+  'bots.setup.errFill': 'Isi semua kolom.',
+  'bots.setup.steps.telegram':
+    'Sekali saja, untuk semua anggota: di @BotFather kirim /newbot, copy tokennya, lalu paste di sini.',
+  'bots.setup.steps.discord':
+    'Sekali saja, untuk semua anggota: buat application. Copy token dari halaman Bot dan client secret dari halaman OAuth2.',
+  'bots.setup.steps.whatsapp':
+    'Sekali saja, untuk semua anggota: di app Meta, copy nilai dari WhatsApp > API Setup dan app secret dari App settings > Basic. Pakai token permanen.',
+  'bots.setup.fields.token': 'Token',
+  'bots.setup.fields.bot_token': 'Bot token',
+  'bots.setup.fields.client_secret': 'Client secret',
+  'bots.setup.fields.phone_number_id': 'Phone number ID',
+  'bots.setup.fields.waba_id': 'WhatsApp Business Account ID',
+  'bots.setup.fields.app_secret': 'App secret',
+  'bots.setup.manual.discord':
+    'Satu langkah ini hanya bisa manual di Discord: di OAuth2 > Redirects, tambahkan alamat ini lalu simpan.',
+  'bots.setup.manual.whatsapp':
+    'Meta menolak setup otomatis. Di WhatsApp > Configuration > Webhook, isi nilai ini lalu subscribe "messages".',
+  'bots.setup.manualDone': 'Sudah ditambahkan',
+  'bots.setup.values.redirect_url': 'Alamat redirect',
+  'bots.setup.values.callback_url': 'Callback URL',
+  'bots.setup.values.verify_token': 'Verify token',
+  'bots.errors.invalid_input': 'Ada nilai yang formatnya salah.',
+  'bots.errors.bad_token': 'Token itu ditolak.',
+  'bots.errors.bad_secret': 'Secret itu ditolak.',
+  'bots.errors.platform_failed':
+    'Layanan chat menolak setup. Cek nilainya lalu coba lagi.',
+  'bots.hint.telegram': 'Telegram kebuka. Tap Start.',
+  'bots.hint.discord': 'Discord kebuka. Tap Authorize, lalu pakai /struk.',
+  'bots.hint.whatsapp': 'WhatsApp kebuka dengan pesan sudah terisi. Tap Kirim.',
+  'bots.privacy':
+    'Beda dengan scan di app, foto yang dikirim ke bot melewati layanan chat dan penyedia AI. Foto disimpan privat dan dihapus setelah sekitar 7 hari.',
+  'bots.errors.not_deployed':
+    'Server bot belum di-deploy. Deploy Edge Function "bot" di Supabase.',
+  'bots.errors.not_signed_in': 'Sesi sudah berakhir. Silakan masuk lagi.',
+  'bots.errors.not_allowed': 'Akun ini tidak diizinkan memakai bot.',
+  'bots.errors.not_configured': 'Bot ini belum disetel di server.',
+  'bots.errors.not_found': 'Tidak ditemukan.',
+  'bots.errors.rate_limited': 'Terlalu banyak permintaan. Coba lagi nanti.',
+  'bots.errors.photo_gone': 'Fotonya sudah tidak ada. Foto dihapus setelah 7 hari.',
+  'bots.errors.failed': 'Permintaan gagal. Coba lagi.',
+  'inbox.dateGuessed':
+    'Tanggal struk tidak terbaca, jadi ini tanggal saat dikirim. Cek sebelum approve.',
+
   'categories.title': 'Kategori',
   'categories.detailTitle': 'Kategori',
   'categories.name': 'Nama',
@@ -625,18 +727,14 @@ export const id: Record<TranslationKey, string> = {
   'scan.errors.failed': 'AI belum bisa membaca struk ini.',
 
   'inbox.title': 'Transaction Inbox',
-  'inbox.description':
-    'Draft yang menunggu persetujuan. Saldo dompet tidak berubah sebelum disetujui.',
   'inbox.importCsv': 'Import CSV Bank',
   'inbox.approve': 'Setujui',
   'inbox.approveAll': 'Setujui Semua ({count})',
   'inbox.approveAllConfirm': 'Catat {count} draft sebagai pengeluaran, total {amount}?',
   'inbox.approveNote':
     'Menyetujui mencatat pengeluaran di dompet ini dan masuk hitungan budget sesuai tanggalnya.',
-  'inbox.needsWallet': 'Draft tanpa dompet yang bisa dipakai dilewati. Buka untuk memilih dompet.',
   'inbox.pending': '{count} Menunggu',
   'inbox.emptyTitle': 'Inbox Anda kosong',
-  'inbox.emptyDesc': 'Baris mutasi bank yang diimpor muncul di sini sampai disetujui.',
   'inbox.detailTitle': 'Periksa Draft',
   'inbox.discard': 'Buang',
   'inbox.discardConfirm': 'Buang draft ini? Saldo dompet tidak berubah.',

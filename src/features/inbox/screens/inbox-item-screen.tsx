@@ -16,6 +16,7 @@ import type { InboxItem, Wallet } from '@/types';
 
 import { useApproveItem, useDiscardItem, useInbox } from '../api/inbox';
 import { InboxCard } from '../components/inbox-card';
+import { ReceiptPhoto } from '../components/receipt-photo';
 
 /** The wallet and category can be corrected here before the draft is recorded. */
 function Review({ item, wallets }: { item: InboxItem; wallets: Wallet[] }) {
@@ -46,6 +47,8 @@ function Review({ item, wallets }: { item: InboxItem; wallets: Wallet[] }) {
   return (
     <>
       <InboxCard item={item} />
+      {item.date_guessed && <ErrorText>{t('inbox.dateGuessed')}</ErrorText>}
+      {item.photo && <ReceiptPhoto path={item.photo} />}
       <Field label={t('transactions.walletSource')}>
         <Chips
           options={wallets.map((w) => ({ value: w.id, label: w.name }))}

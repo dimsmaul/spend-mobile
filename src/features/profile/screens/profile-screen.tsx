@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
 import {
+  Bot,
   CalendarClock,
   ChevronRight,
   Languages,
@@ -59,6 +60,8 @@ export function ProfileScreen() {
         <Row icon={Users} label={t('nav.members')} onPress={() => router.push('/members')} />
         <View className="bg-border mx-5 h-px" />
         <Row icon={Tags} label={t('categories.title')} onPress={() => router.push('/categories')} />
+        <View className="bg-border mx-5 h-px" />
+        <Row icon={Bot} label={t('bots.title')} onPress={() => router.push('/bots')} />
         <View className="bg-border mx-5 h-px" />
         <Row
           icon={Languages}

@@ -56,6 +56,10 @@ export interface InboxItem {
   category: string;
   wallet_id: string | null;
   wallet_name: string | null;
+  /** Storage path of a receipt photo sent to a bot; deleted after seven days. */
+  photo: string | null;
+  /** The receipt date could not be read, so `date` is the day it arrived. */
+  date_guessed: boolean;
 }
 
 export type Interval = 'WEEKLY' | 'MONTHLY' | 'YEARLY';

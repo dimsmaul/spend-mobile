@@ -15,6 +15,11 @@ const KNOWN = [
   'not_found',
   'protected',
   'already_active',
+  'photo_gone',
+  'invalid_input',
+  'bad_token',
+  'bad_secret',
+  'platform_failed',
 ];
 
 /**
