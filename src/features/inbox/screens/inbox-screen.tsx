@@ -45,7 +45,9 @@ export function InboxScreen() {
         count: String(ready.length),
         amount: formatCurrency(total),
       });
-      const ok = await confirm(question, t('inbox.approve'), t('common.cancel'));
+      const ok = await confirm(question, t('inbox.approve'), t('common.cancel'), {
+        destructive: false,
+      });
       if (!ok) return;
       setError(null);
       try {

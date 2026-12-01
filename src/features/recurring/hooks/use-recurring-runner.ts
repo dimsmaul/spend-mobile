@@ -1,8 +1,9 @@
 import { useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
-import { Alert, AppState } from 'react-native';
+import { AppState } from 'react-native';
 
 import { useI18n } from '@/i18n';
+import { notify } from '@/lib/confirm';
 import { invalidateMoney } from '@/lib/query-client';
 
 import { runDueRules, type RunResult } from '../api/recurring';
@@ -44,9 +45,12 @@ export function useRecurringRunner(enabled: boolean) {
           if (!active) return;
           if (result.errors.length > 0) {
             const message = errorText(new Error(result.errors[0].message));
-            Alert.alert('', t('recurring.autoRun.error', { message }));
+            notify(t('recurring.autoRun.error', { message }), t('common.ok'));
           } else if (result.created > 0) {
-            Alert.alert('', t('recurring.autoRun.created', { count: String(result.created) }));
+            notify(
+              t('recurring.autoRun.created', { count: String(result.created) }),
+              t('common.ok'),
+            );
           }
         })
         // Offline or unreachable: it is tried again on the next return to the app.

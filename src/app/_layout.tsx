@@ -9,6 +9,7 @@ import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 import { useColorScheme } from 'react-native';
 
+import { DialogHost } from '@/components/dialog-host';
 import { initAuth, useAuthStore } from '@/features/auth/store';
 import { useRecurringRunner } from '@/features/recurring/hooks/use-recurring-runner';
 import { queryClient } from '@/lib/query-client';
@@ -109,6 +110,7 @@ export default function RootLayout() {
           </Stack.Protected>
         </Stack>
         <PortalHost />
+        <DialogHost />
       </ThemeProvider>
     </QueryClientProvider>
   );

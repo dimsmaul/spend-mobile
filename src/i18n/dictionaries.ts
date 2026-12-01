@@ -1,5 +1,6 @@
 // Same keys and wording as the web app where a screen exists there.
 export const en = {
+  'common.ok': 'OK',
   'share.title': 'Add to Inbox',
   'share.working': 'Reading what you shared...',
   'share.defaultName': 'Shared payment',
@@ -602,6 +603,7 @@ export const en = {
 export type TranslationKey = keyof typeof en;
 
 export const id: Record<TranslationKey, string> = {
+  'common.ok': 'OK',
   'share.title': 'Masukkan ke Inbox',
   'share.working': 'Membaca yang kamu bagikan...',
   'share.defaultName': 'Pembayaran dibagikan',

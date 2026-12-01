@@ -39,9 +39,14 @@ export function DebtScreen({ id }: { id: string }) {
   };
 
   /** Asks first, then runs a change that moves money or removes the record. */
-  const ask = (question: string, ok: string, action: () => Promise<unknown>) =>
+  const ask = (
+    question: string,
+    ok: string,
+    action: () => Promise<unknown>,
+    destructive = true,
+  ) =>
     run(async () => {
-      if (!(await confirm(question, ok, t('common.cancel')))) return;
+      if (!(await confirm(question, ok, t('common.cancel'), { destructive }))) return;
       setError(null);
       try {
         await action();
@@ -67,6 +72,7 @@ export function DebtScreen({ id }: { id: string }) {
           walletId: wallet.id,
           note: null,
         }),
+      false,
     );
   };
 
