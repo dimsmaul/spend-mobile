@@ -92,6 +92,7 @@ export default function RootLayout() {
             <Stack.Screen name="inbox-item/[id]" options={sheet} />
             <Stack.Screen name="advisor" />
             <Stack.Screen name="advisor-history" options={sheet} />
+            <Stack.Screen name="score-history" options={sheet} />
             <Stack.Screen name="language" options={sheet} />
             <Stack.Screen name="members" />
             <Stack.Screen name="member-invite" />

@@ -62,7 +62,8 @@ export function AdvisorScreen() {
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const [text, setText] = useState('');
   const [monthsBack, setMonthsBack] = useState(0);
-  const [pending, setPending] = useState<string | null>(null);
+  // The question being answered, and how long the chat was when it was sent.
+  const [pending, setPending] = useState<{ text: string; after: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const cutoff = cutoffQuery.data ?? DEFAULT_CUTOFF;
@@ -78,7 +79,9 @@ export function AdvisorScreen() {
       // The period must follow the saved cut-off, so wait until it is known.
       if (!question || cutoffQuery.isPending) return;
       setError(null);
-      setPending(question);
+      setPending({ text: question, after: messages.data?.length ?? 0 });
+      // The bubble takes over the question, so the box is free right away.
+      setText('');
       try {
         const kinds = findMentions(question);
         const data = await loadContextData(client, kinds, period);
@@ -96,10 +99,10 @@ export function AdvisorScreen() {
         // Stay in the chat this went into (the history button is off while sending).
         openChat(session);
         await client.invalidateQueries({ queryKey: ['advisor'] });
-        setText('');
         setMonthsBack(0);
       } catch (err) {
-        // The question stays in the box, so it can be sent again.
+        // The question goes back into the box, so it can be sent again.
+        setText(question);
         setError(errorText(err));
       } finally {
         setPending(null);
@@ -146,7 +149,8 @@ export function AdvisorScreen() {
             ))}
             {pending && (
               <>
-                <Bubble mine>{pending}</Bubble>
+                {/* hidden once the saved question has arrived, so it never shows twice */}
+                {messages.data.length <= pending.after && <Bubble mine>{pending.text}</Bubble>}
                 <View className="flex-row items-center gap-2 self-start py-2">
                   <ActivityIndicator className="text-muted-foreground" />
                   <Text className="text-muted-foreground text-sm">{t('advisor.typing')}</Text>

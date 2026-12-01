@@ -21,6 +21,8 @@ import { useTransactions } from '@/features/transactions/api/transactions';
 import { useI18n } from '@/i18n';
 import { invalidateMoney } from '@/lib/query-client';
 
+import { useMonthlyScore } from '../api/scores';
+import { ScoreCard } from '../components/score-card';
 import { buildReport } from '../domain/report';
 
 /** The running budget period: savings rate, cash flow and where the money went. */
@@ -30,6 +32,7 @@ export function ReportsScreen() {
   const transactions = useTransactions();
   const cutoffQuery = useCutoff();
   const [refreshing, setRefreshing] = useState(false);
+  const score = useMonthlyScore();
   // As elsewhere, calendar months apply when the cut-off cannot be read.
   const cutoff = cutoffQuery.data ?? DEFAULT_CUTOFF;
   const period = periodOf(todayLocal(), cutoff);
@@ -40,13 +43,14 @@ export function ReportsScreen() {
 
   const refresh = async () => {
     setRefreshing(true);
-    await invalidateMoney(client);
+    await Promise.all([invalidateMoney(client), score.reload()]);
     setRefreshing(false);
   };
 
   return (
     <Screen refreshing={refreshing} onRefresh={refresh}>
       <PageHeader title={t('reports.title')} />
+      <ScoreCard state={score} />
       <Text className="text-muted-foreground text-sm">
         {`${withYear(start)} – ${withYear(end)}`}
       </Text>

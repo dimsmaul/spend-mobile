@@ -22,6 +22,7 @@ const KNOWN = [
   'platform_failed',
   'bad_key',
   'no_key',
+  'bad_answer',
 ];
 
 /**
