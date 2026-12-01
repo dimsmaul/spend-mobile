@@ -1,0 +1,50 @@
+# Every push to main publishes an EAS Update on the "preview" branch, to open in Expo Go.
+name: Preview
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: preview
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    name: Publish preview update
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - uses: oven-sh/setup-bun@v2
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - run: bun install --frozen-lockfile
+
+      - name: Typecheck
+        # expo-env.d.ts is git-ignored; `expo start` writes it on a developer's machine.
+        run: |
+          echo '/// <reference types="expo/types" />' > expo-env.d.ts
+          bunx tsc --noEmit
+
+      - name: Test
+        run: bun test src
+
+      - name: Publish
+        env:
+          # Passed through the environment so the commit text is never run as a command.
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: >-
+          eas update --branch preview --environment preview --platform android
+          --message "$(printf '%s' "$MESSAGE" | head -n 1)" --non-interactive

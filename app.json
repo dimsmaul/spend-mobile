@@ -63,6 +63,12 @@
         "projectId": "1e1e6061-7cdb-42a8-9258-9f3167eb3cf0"
       }
     },
-    "owner": "dimsmaulss-team"
+    "owner": "dimsmaulss-team",
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/1e1e6061-7cdb-42a8-9258-9f3167eb3cf0"
+    }
   }
 }
