@@ -10,6 +10,7 @@ import { callFunction } from '@/lib/edge-function';
 import { fail } from '@/lib/errors';
 import { supabase } from '@/lib/supabase';
 
+import { splitMarker } from '../domain/attachment';
 import type { ContextData, Period } from '../domain/context';
 import type { MentionKind } from '../domain/mentions';
 import type { SessionChoice } from './chat-session';
@@ -81,11 +82,17 @@ export async function fetchSessions(): Promise<ChatSession[]> {
     return {
       id: session.id,
       createdAt: session.created_at,
-      title: own.find((m) => m.role === 'user')?.text ?? '',
+      title: titleOf(own.find((m) => m.role === 'user')?.text ?? ''),
       messages: own.length,
     };
   });
 }
+
+/** The first question without the file marker; the file's name when nothing was typed. */
+const titleOf = (first: string) => {
+  const { text, file } = splitMarker(first);
+  return text.trim() || file || '';
+};
 
 export function useSessions() {
   return useQuery({ queryKey: ['advisor', 'sessions'], queryFn: fetchSessions, staleTime: 0 });
@@ -114,6 +121,14 @@ export async function saveExchange(
     if (error) fail(error);
   }
   return session!;
+}
+
+/** Notes in the chat what a confirmed change did. */
+export async function saveNote(text: string, session: string): Promise<void> {
+  const { error } = await supabase
+    .from('ai_advisor_messages')
+    .insert({ role: 'model', text, session_id: session });
+  if (error) fail(error);
 }
 
 /** Reads fresh data, and only for what was mentioned. */
@@ -145,7 +160,8 @@ export async function askAdvisor(input: {
   context: string;
   history: Pick<Message, 'role' | 'text'>[];
 }): Promise<string> {
-  const data = await callFunction('advisor', 'advisor', input);
+  // `actions` tells the server this app can show and run the advisor's changes.
+  const data = await callFunction('advisor', 'advisor', { ...input, actions: true });
   if (typeof data?.reply !== 'string') throw new Error('advisor.errors.failed');
   return data.reply;
 }
